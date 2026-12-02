@@ -103,10 +103,10 @@
     &none     &kp Q &kp W &kp E &kp R &kp T     &kp Y &kp U &kp I     &kp O   &kp P    &none
     &mo SYS   &kp A &kp S &kp D &kp F &kp G     &kp H &kp J &kp K     &kp L   &kp SQT  &kp SEMI
     &none     &kp Z &kp X &kp C &kp V &kp B     &kp N &kp M &kp COMMA &kp DOT &kp FSLH &none
-                      // Thumb order in the matrix (verified on the board):
-                      //   left  = INNER -> OUTER : Enter, NAV, Space
-                      //   right = OUTER -> INNER : Shift, SYM, Enter   (mirrored wiring)
-                      &kp RET &mo NAV &kp SPACE     &kp RSHFT &mo SYM &kp RET
+                      // Thumb order (verified on the board): left = far-left -> centre, right = centre -> far-right
+                      // TEMPORARY: the far-left thumb switch isn't registering, so Space sits on the
+                      // left centre thumb for now. Intended final left: &kp SPACE &mo NAV &kp RET
+                      &kp RET &mo NAV &kp SPACE     &kp RET &mo SYM &kp RSHFT
             >;
         };
 
