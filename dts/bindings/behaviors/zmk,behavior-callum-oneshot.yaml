@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+
+description: Callum-style oneshot modifier (no timer, cancelled by layer keys)
+
+compatible: "zmk,behavior-callum-oneshot"
+
+include: one_param.yaml
+
+properties:
+  cancel-layers:
+    type: array
+    required: false
+    default: []
+    description: Activating any of these layers (pressing their layer key) cancels queued oneshot mods.

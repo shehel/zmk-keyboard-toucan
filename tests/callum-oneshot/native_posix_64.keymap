@@ -1,0 +1,38 @@
+#include <dt-bindings/zmk/keys.h>
+#include <behaviors.dtsi>
+#include <dt-bindings/zmk/kscan_mock.h>
+
+/ {
+    behaviors {
+        osm: callum_oneshot {
+            compatible = "zmk,behavior-callum-oneshot";
+            #binding-cells = <1>;
+            cancel-layers = <1>;
+        };
+    };
+    keymap {
+        compatible = "zmk,keymap";
+        base { bindings = <&mo 1 &kp A &kp B &kp C>; };
+        nav  { bindings = <&trans &osm LGUI &osm LSHFT &kp X>; };
+    };
+};
+
+&kscan {
+    events = <
+        /* T1 tap GUI on nav, release nav, tap A -> GUI+A */
+        ZMK_MOCK_PRESS(0,0,10) ZMK_MOCK_PRESS(0,1,10) ZMK_MOCK_RELEASE(0,1,10) ZMK_MOCK_RELEASE(0,0,10)
+        ZMK_MOCK_PRESS(0,1,10) ZMK_MOCK_RELEASE(0,1,300)
+        /* T2 hold GUI, tap X twice, release GUI -> normal mod */
+        ZMK_MOCK_PRESS(0,0,10) ZMK_MOCK_PRESS(0,1,10) ZMK_MOCK_PRESS(1,1,10) ZMK_MOCK_RELEASE(1,1,10)
+        ZMK_MOCK_PRESS(1,1,10) ZMK_MOCK_RELEASE(1,1,10) ZMK_MOCK_RELEASE(0,1,10) ZMK_MOCK_RELEASE(0,0,300)
+        /* T3 stack GUI + SHIFT, then B -> GUI+SHIFT+B */
+        ZMK_MOCK_PRESS(0,0,10) ZMK_MOCK_PRESS(0,1,10) ZMK_MOCK_RELEASE(0,1,10) ZMK_MOCK_PRESS(1,0,10) ZMK_MOCK_RELEASE(1,0,10)
+        ZMK_MOCK_RELEASE(0,0,10) ZMK_MOCK_PRESS(1,0,10) ZMK_MOCK_RELEASE(1,0,300)
+        /* T4 tap GUI, then tap NAV -> cancelled; A plain */
+        ZMK_MOCK_PRESS(0,0,10) ZMK_MOCK_PRESS(0,1,10) ZMK_MOCK_RELEASE(0,1,10) ZMK_MOCK_RELEASE(0,0,10)
+        ZMK_MOCK_PRESS(0,0,10) ZMK_MOCK_RELEASE(0,0,10) ZMK_MOCK_PRESS(0,1,10) ZMK_MOCK_RELEASE(0,1,300)
+        /* T5 no timer: tap GUI, wait 5 s, tap C -> GUI+C */
+        ZMK_MOCK_PRESS(0,0,10) ZMK_MOCK_PRESS(0,1,10) ZMK_MOCK_RELEASE(0,1,10) ZMK_MOCK_RELEASE(0,0,5000)
+        ZMK_MOCK_PRESS(1,1,10) ZMK_MOCK_RELEASE(1,1,10)
+    >;
+};

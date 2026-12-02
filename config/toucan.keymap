@@ -3,7 +3,8 @@
  * (qmk_firmware/users/shehel/shehel.c + keyboards/splitkb/kyria/keymaps/shehel).
  *
  * Layers:   BASE, SYM, NAV, NUM (= SYM + NAV held together), SYS (Bluetooth / system)
- * Oneshot:  callum-style oneshot mods -> ZMK sticky keys (&sk), 2 s timeout
+ * Oneshot:  callum-style oneshot mods, no timer, cancelled by tapping NAV/SYM
+ *           (custom behavior: src/behaviors/behavior_callum_oneshot.c, port of users/shehel/oneshot.c)
  * Swapper:  SW_WIN (cmd-tab) / SW_LANG (ctrl-space) -> tri-state behavior (urob/zmk-tri-state)
  * Combos:   K+L = Esc, S+D = Backspace (base layer only)
  * Trackpad: unchanged from stock Toucan; holding SYM or NAV turns the trackpad into a scroller
@@ -36,20 +37,21 @@
 #define BACK  LG(LBKT)       // back             (cmd-[)
 #define FWD   LG(RBKT)       // forward          (cmd-])
 
-// Callum-style oneshot mods
-#define OS_SHFT &sk LSHFT
-#define OS_CTRL &sk LCTRL
-#define OS_ALT  &sk LALT
-#define OS_CMD  &sk LGUI
-
-// Oneshot (sticky) mods: hold = normal modifier, tap = applies to the next key.
-// Kyria version had no timer; ZMK needs one, so an unused tapped mod clears after 2 s.
-&sk {
-    release-after-ms = <2000>;
-};
+// Callum-style oneshot mods (same as the Kyria): hold = normal modifier,
+// tap = applies to the next key, no timer, tapping NAV or SYM cancels.
+#define OS_SHFT &osm LSHFT
+#define OS_CTRL &osm LCTRL
+#define OS_ALT  &osm LALT
+#define OS_CMD  &osm LGUI
 
 / {
     behaviors {
+        osm: callum_oneshot {
+            compatible = "zmk,behavior-callum-oneshot";
+            #binding-cells = <1>;
+            cancel-layers = <SYM NAV>;
+        };
+
         // SW_WIN: cmd-tab, keeps cmd held between consecutive presses.
         // Any other key press/release (including releasing NAV) lets go of cmd.
         sw_win: sw_win {
@@ -101,7 +103,7 @@
     &none     &kp Q &kp W &kp E &kp R &kp T     &kp Y &kp U &kp I     &kp O   &kp P    &none
     &mo SYS   &kp A &kp S &kp D &kp F &kp G     &kp H &kp J &kp K     &kp L   &kp SQT  &kp SEMI
     &none     &kp Z &kp X &kp C &kp V &kp B     &kp N &kp M &kp COMMA &kp DOT &kp FSLH &none
-                      &mo NAV &kp LGUI &kp SPACE    &kp RET &kp RSHFT &mo SYM
+                      &mo NAV &kp SPACE &kp RET     &kp RET &kp RSHFT &mo SYM
             >;
         };
 
