@@ -104,9 +104,9 @@
     &mo SYS   &kp A &kp S &kp D &kp F &kp G     &kp H &kp J &kp K     &kp L   &kp SQT  &kp SEMI
     &none     &kp Z &kp X &kp C &kp V &kp B     &kp N &kp M &kp COMMA &kp DOT &kp FSLH &none
                       // Thumb order (verified on the board): left = far-left -> centre, right = centre -> far-right
-                      // TEMPORARY: the far-left thumb switch isn't registering, so Space sits on the
-                      // left centre thumb for now. Intended final left: &kp SPACE &mo NAV &kp RET
-                      &kp RET &mo NAV &kp SPACE     &kp RET &mo SYM &kp RSHFT
+                      // TEST: far-left thumb = Z to check whether the switch registers.
+                      // Intended final left: &kp SPACE &mo NAV &kp RET
+                      &kp Z &mo NAV &kp SPACE       &kp RET &mo SYM &kp RSHFT
             >;
         };
 
