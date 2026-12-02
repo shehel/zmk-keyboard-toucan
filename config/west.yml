@@ -10,6 +10,8 @@ manifest:
       url-base: https://github.com/caksoylar
     - name: geeksville
       url-base: https://github.com/geeksville
+    - name: urob
+      url-base: https://github.com/urob
   projects:
     - name: zmk
       remote: zmkfirmware
@@ -19,6 +21,10 @@ manifest:
       revision: toucan
     - name: zmk-rgbled-widget
       remote: caksoylar
+      revision: v0.3
+    # tri-state behavior, used for the callum-style "swapper" keys (cmd-tab / ctrl-space)
+    - name: zmk-tri-state
+      remote: urob
       revision: v0.3
   self:
     path: config
